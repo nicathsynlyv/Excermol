@@ -18,7 +18,7 @@ Excermol is a production-grade **Customer Relationship Management (CRM)** backen
 * **Ownership-based authorization** — sensitive self-service actions (e.g. leaving a workspace) resolve the acting user from the JWT/session rather than trusting a client-supplied ID
 * **Refresh token rotation & revocation** — single-device logout, "logout from all devices", and automatic invalidation on password reset
 * **Forgot Password / OTP flow** — 4-digit OTP delivered via email (Gmail SMTP), 5-minute expiry, single-use, two-step verify-then-reset design
-* **Rate limiting (Redis-backed)** — login attempts are throttled per email *and* per IP (5 attempts / 15-minute lockout), preventing brute-force attacks
+* **Rate limiting (Redis-backed)** — Login attempts are rate-limited based on both email and IP address. After 5 failed attempts, further login requests are blocked for 15 minutes, helping protect against brute-force attacks.
 * **Scheduled cleanup jobs** — expired refresh tokens and password-reset tokens are purged automatically on a daily schedule
 * **BCrypt password hashing**
 * Custom, consistent `401` / `403` / `429` JSON error responses (`JwtAuthenticationEntryPoint`, `CustomAccessDeniedHandler`, rate-limit handler) instead of framework defaults
