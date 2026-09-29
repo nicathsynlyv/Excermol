@@ -112,6 +112,8 @@ Authorization follows a **defense-in-depth** approach: URL-level rules in `Secur
 | Containerization | Docker, Docker Compose |
 | CI/CD | GitHub Actions, Docker Hub |
 | Infrastructure | Contabo VPS (Ubuntu 24.04), Nginx, Let's Encrypt / Certbot, Spaceship DNS |
+| Logging | SLF4J, Logback, logstash-logback-encoder (structured JSON) |
+| Dev Tools | Postman (API testing), DBeaver (database management) |
 | Utilities | Lombok |
 
 ---
