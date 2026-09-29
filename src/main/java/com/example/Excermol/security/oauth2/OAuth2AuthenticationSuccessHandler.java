@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 @Component
+//Google/Facebook ilə OAuth2 login uğurlu olduqdan sonra həmin istifadəçiyə sənin sisteminin JWT authentication sistemini tətbiq etməkdir.
 public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
     private static final int ACCESS_TOKEN_MAX_AGE = 15 * 60;
     private static final int REFRESH_TOKEN_MAX_AGE = 30 * 24 * 60 * 60;

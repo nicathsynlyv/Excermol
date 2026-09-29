@@ -34,6 +34,6 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         body.put("message", "Bu əməliyyat üçün səlahiyyətiniz yoxdur");
         body.put("path", request.getRequestURI());
 
-        new ObjectMapper().writeValue(response.getOutputStream(), body);
+        new ObjectMapper().writeValue(response.getOutputStream(), body); //Java-dakı Map obyektini JSON-a çevirib HTTP response-a yazır.
     }
 }

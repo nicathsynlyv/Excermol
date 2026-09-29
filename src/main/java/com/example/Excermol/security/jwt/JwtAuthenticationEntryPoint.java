@@ -34,6 +34,6 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         body.put("message", "Giriş etmək üçün etibarlı token tələb olunur");
         body.put("path", request.getRequestURI());
 
-        new ObjectMapper().writeValue(response.getOutputStream(), body);
+        new ObjectMapper().writeValue(response.getOutputStream(), body);  //Java-dakı Map obyektini JSON-a çevirib HTTP response-a yazır.
     }
 }

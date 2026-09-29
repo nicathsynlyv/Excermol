@@ -13,7 +13,7 @@ import java.util.Map;
 ///İndi Spring Security-nin öz User-ini tanıması üçün adapter (bağlayıcı) class yaradırıq.Mövcud User entity-ni heç dəyişmirik
 //bunun əvəzinə Spring Security-nin tələb etdiyi UserDetails interfeysini implementasiya edən ayrı bir class yazırıq.
 //Buna Adapter Pattern de deye bilerik
-//
+//------ ------
 // OAuth2User əlavə edildi - bu, eyni class-ın həm adi login (UserDetails),
 // həm də OAuth2 login (OAuth2User) üçün istifadə oluna bilməsinə imkan verir.
 // Beləliklə, JwtUtil, JwtAuthenticationFilter kimi mövcud kodlar dəyişmədən

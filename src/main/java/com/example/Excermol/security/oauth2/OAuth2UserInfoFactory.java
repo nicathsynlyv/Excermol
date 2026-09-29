@@ -4,6 +4,7 @@ import java.util.Map;
 //  OAuth2UserInfoFactory-nin əsas işi:
 //  provider-in adına əsasən düzgün OAuth2UserInfo implementasiyasını seçib yaratmaqdır.
 public class OAuth2UserInfoFactory {
+
     public static OAuth2UserInfo getOAuth2UserInfo(String registrationId, Map<String, Object> attributes) {
         if (registrationId.equalsIgnoreCase("google")) {
             return new GoogleOAuth2UserInfo(attributes);

@@ -40,7 +40,7 @@ public class JwtUtil {
                 .claim("role", userPrincipal.getUser().getRole().name())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expirationMs))
-                .signWith(getSigningKey())
+                .signWith(getSigningKey())  //token imzalanir
                 .compact();
     }
 

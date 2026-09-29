@@ -8,6 +8,8 @@ import java.time.Duration;
 
 @Service
 @Slf4j
+//logine limit qoymaq ucun,həm email, həm də IP üzrə yoxlanılır,Brute-force login hücumlarına qarşı
+
 public class RateLimitingService {
     private static final int MAX_ATTEMPTS = 5;
     private static final long BLOCK_DURATION_MINUTES = 15;
@@ -42,10 +44,11 @@ public class RateLimitingService {
     }
 
     private void incrementKey(String key) {
-        Long attempts = redisTemplate.opsForValue().increment(key);
+        Long attempts = redisTemplate.opsForValue().increment(key);  //Redis burada sürətli müvəqqəti sayğac saxlamaq üçün istifadə olunur.
         if (attempts != null && attempts == 1) {
             // İlk cəhddirsə, expiry təyin et
-            redisTemplate.expire(key, Duration.ofMinutes(BLOCK_DURATION_MINUTES));
+            redisTemplate.expire(key, Duration.ofMinutes(BLOCK_DURATION_MINUTES));    //  İlk uğursuz cəhddə Redis key-ə 15 dəqiqəlik ömür verir, 15 dəqiqə sonra key avtomatik silinir.
+
         }
         log.info("Failed login attempt recorded for key: {} (attempt #{})", key, attempts);
     }

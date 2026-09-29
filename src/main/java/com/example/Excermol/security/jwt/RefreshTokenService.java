@@ -26,7 +26,7 @@ public class RefreshTokenService {
         this.refreshTokenRepository = refreshTokenRepository;
     }
 
-    // Yeni refresh token yarat və DB-də saxla
+    //    Yeni refresh token yarat və DB-də saxla
     //    createRefreshToken — hər login-də çağırılacaq,
     //    UUID.randomUUID() ilə təsadüfi, unikal bir string yaradır
     //    bu, JWT deyil, sadəcə uzun təsadüfi bir identifikator — çünki DB-də saxlanılır və müqayisə olunur
@@ -44,7 +44,7 @@ public class RefreshTokenService {
         return saved;
     }
 
-    // Token-i tap və etibarlılığını yoxla
+    //    Token-i tap və etibarlılığını yoxla
     //    verifyExpiration — /auth/refresh çağrılanda,
     //    gələn refresh token-in ləğv olunmadığını və vaxtının bitmədiyini yoxlayır
     public RefreshToken verifyExpiration(RefreshToken token) {
@@ -61,8 +61,7 @@ public class RefreshTokenService {
         return token;
     }
 
-    // RefreshTokenService.java-ya əlavə et
-
+    // Gələn refresh tokeni DB-də axtarmaq ucun
     public RefreshToken findByToken(String token) {
         return refreshTokenRepository.findByToken(token)
                 .orElseThrow(() -> new RefreshTokenException("Refresh token tapılmadı"));

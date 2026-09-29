@@ -16,6 +16,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+//JWT ilə gələn request-ləri avtomatik yoxlayıb istifadəçini Spring Security-yə tanıtdım.
+//Beləliklə, hər controller-də ayrıca token yoxlamağa ehtiyac qalmır və authorization mexanizmləri işləyir.
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
@@ -36,7 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     @NonNull FilterChain filterChain)
             throws ServletException, IOException {
 
-        String jwt = extractToken(request);
+        String jwt = extractToken(request);  //əvvəlcə cookie-dən token axtarir
 
         if (jwt == null) {
             filterChain.doFilter(request, response);
@@ -71,6 +73,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     // Əvvəlcə cookie-dən, tapılmasa header-dən oxuyur (geriyə uyğunluq üçün)
     //    extractToken(request) — yeni bir private metod, bu, token-i əvvəlcə cookie-dən, tapılmasa header-dən axtarır.
     //    Bu, "hər ikisini dəstəklə" prinsipinə uyğundur — Postman-da həm cookie, həm header ilə test edə bilərsən, ikisi də işləyəcək
+    //    JWT-ni HttpOnly cookie-də saxlayıram ki, JavaScript tokenə birbaşa çata bilməsin.
+    //    Browser cookie-ni request-lərlə avtomatik göndərir, JwtAuthenticationFilter isə onu götürüb yoxlayır
     private String extractToken(HttpServletRequest request) {
         String tokenFromCookie = cookieUtil.getCookieValue(request, CookieUtil.ACCESS_TOKEN_COOKIE);
         if (tokenFromCookie != null) {

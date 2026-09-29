@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 
 @Service
 @Slf4j
+//vaxdi cixmis tokenleri silmek ucun
 public class TokenCleanupService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
@@ -22,7 +23,7 @@ public class TokenCleanupService {
     }
 
     // Hər gün saat 03:00-da işə düşür
-    @Scheduled(cron = "0 0 3 * * *")
+    @Scheduled(cron = "0 0 3 * * *")//avtomatik vaxtda islemesi ucun
     @Transactional
     public void cleanupExpiredTokens() {
         log.info("Starting scheduled token cleanup...");

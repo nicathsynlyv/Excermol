@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 
 @Service
 @Slf4j
+//“Şifrəni unutdum” funksiyasını idarə etməkdir
 public class PasswordResetService {
 
     private static final int OTP_EXPIRY_MINUTES = 5;

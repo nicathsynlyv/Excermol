@@ -76,10 +76,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
-                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))  //JWT əsaslı REST API istifadə edirəm və serverdə session saxlamaq istəmirəm
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
-                        .accessDeniedHandler(customAccessDeniedHandler)
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint) // 401
+                        .accessDeniedHandler(customAccessDeniedHandler) //403
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/","/index.html","/favicon.ico","/apple-touch-icon-57x57.png","/apple-touch-icon-114x114.png","/apple-touch-icon-120x120.png","/apple-touch-icon-180x180.png","/genfavicon-16.png","/genfavicon-32.png","/genfavicon-48.png","/genfavicon-57.png","/genfavicon-64.png","/genfavicon-96.png","/genfavicon-114.png","/genfavicon-120.png","/genfavicon-128.png","/genfavicon-180.png","/genfavicon-192.png","/genfavicon-256.png","/genfavicon-512.png","/robots.txt","/site.webmanifest").permitAll()
